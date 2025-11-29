@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Refining | HK Consultancy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f2038;
+            --secondary: #1a2f4d;
+            --gold: #d4af37;
+            --copper: #b87333;
+            --white: #ffffff;
+            --light-gray: #f8f8f8;
+            --text-dark: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        p { line-height: 1.8; }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hk-symbol {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--gold);
+            padding: 5px 10px;
+            border: 1px solid var(--white);
+        }
+
+        .brand-text {
+            color: var(--white);
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .brand-text span { color: var(--gold); font-weight: 600; }
+
+        .back-home {
+            color: var(--white);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 25px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .back-home:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(15, 32, 56, 0.85), rgba(15, 32, 56, 0.85)), 
+                        url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e0e0e0;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 20px;
+        }
+
+        /* Overview Section */
+        .overview-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: var(--copper);
+            transition: 0.4s;
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: var(--copper);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--copper);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Metals Section */
+        .metals-section {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .metals-section h2 {
+            color: var(--white);
+        }
+
+        .metals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .metal-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 35px 30px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .metal-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--gold);
+            transition: 0.4s;
+        }
+
+        .metal-card:hover::after {
+            width: 100%;
+        }
+
+        .metal-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .metal-icon {
+            font-size: 50px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .metal-card h4 {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .purity {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .metal-card p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--light-gray);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            background: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 5px;
+            border-top: 5px solid var(--gold);
+            transition: 0.3s;
+        }
+
+        .process-step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--copper));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .process-step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Partners Section */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .partner-card {
+            background: var(--light-gray);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .partner-card:hover {
+            border-bottom-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .partner-card i {
+            font-size: 40px;
+            color: var(--copper);
+            margin-bottom: 20px;
+        }
+
+        .partner-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .partner-card p {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 5%;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--primary);
+            padding: 15px 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: #08101c;
+            color: #ccc;
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            margin: 25px 0;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 20px;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .metals-grid,
+            .partners-grid,
+            .process-steps,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="brand-logo">
+            <div class="hk-symbol">HK</div>
+            <div class="brand-text"><span>HK</span> Consultancy</div>
+        </a>
+        <a href="index.html" class="back-home">Back to Home</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Metal Refining Services</h1>
+            <p>Precious metal recovery and refining coordination with certified facilities across India</p>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section>
+        <div class="section-header">
+            <h2>Precision Refining Excellence</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="overview-content">
+            <p>HK Consultancy connects businesses with India's most trusted precious metal refineries. We coordinate the entire refining process, from collection of raw materials to delivery of pure metals, ensuring maximum recovery rates, complete transparency, and full compliance with industry standards. Our network includes BIS-approved refineries and assay centers across major industrial hubs.</p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section style="background: var(--light-gray);">
+        <div class="section-header">
+            <h2>Our Refining Services</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-fire"></i></div>
+                <h3>Precious Metal Recovery</h3>
+                <p>Expert extraction and refining of gold, silver, platinum, and palladium from various sources including jewelry scrap and electronic waste</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-vial"></i></div>
+                <h3>Assaying Services</h3>
+                <p>Accurate analysis and certification of metal purity through advanced testing methods and certified laboratories</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-certificate"></i></div>
+                <h3>Hallmarking Support</h3>
+                <p>Coordination with BIS-approved hallmarking centers for gold and silver products</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-flask"></i></div>
+                <h3>Chemical Processing</h3>
+                <p>Advanced chemical refining techniques for achieving 99.9%+ purity levels</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-recycle"></i></div>
+                <h3>Scrap Refining</h3>
+                <p>Processing of jewelry manufacturing scrap, filings, and by-products for metal recovery</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-cube"></i></div>
+                <h3>Bullion Casting</h3>
+                <p>Conversion of refined metal into standard bars, grains, or custom forms as per requirements</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metals We Refine -->
+    <section class="metals-section">
+        <div class="section-header">
+            <h2>Metals We Refine</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="metals-grid">
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-coins"></i></div>
+                <h4>Gold</h4>
+                <div class="purity">Up to 99.99% Pure</div>
+                <p>24K, 22K, 18K gold refining from jewelry, scrap, and electronic waste. Complete recovery with documented traceability.</p>
+            </div>
+
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-circle"></i></div>
+                <h4>Silver</h4>
+                <div class="purity">Up to 99.9% Pure</div>
+                <p>Sterling silver and fine silver refining from various sources including industrial scrap and photographic materials.</p>
+            </div>
+
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-gem"></i></div>
+                <h4>Platinum</h4>
+                <div class="purity">Up to 99.95% Pure</div>
+                <p>Platinum group metals recovery from catalytic converters, laboratory equipment, and industrial applications.</p>
+            </div>
+
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-atom"></i></div>
+                <h4>Palladium</h4>
+                <div class="purity">Up to 99.9% Pure</div>
+                <p>Palladium extraction and refining from electronic components, dental alloys, and automotive catalysts.</p>
+            </div>
+
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-layer-group"></i></div>
+                <h4>Copper</h4>
+                <div class="purity">Electrolytic Grade</div>
+                <p>High-purity copper refining for electronics, electrical, and industrial applications.</p>
+            </div>
+
+            <div class="metal-card">
+                <div class="metal-icon"><i class="fas fa-square"></i></div>
+                <h4>Base Metals</h4>
+                <div class="purity">Industrial Grade</div>
+                <p>Aluminum, zinc, lead, and other non-ferrous metals processing and purification.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process-section">
+        <div class="section-header">
+            <h2>Our Refining Process</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Material Assessment</h4>
+                <p>Initial evaluation and sampling of raw materials to determine metal content and refining method</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Secure Collection</h4>
+                <p>Insured pickup and transportation to refinery facilities with complete documentation</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Melting & Sampling</h4>
+                <p>Materials are melted and samples taken for precise assay testing</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Chemical Refining</h4>
+                <p>Advanced electrolytic or chemical processes to achieve desired purity levels</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h4>Quality Testing</h4>
+                <p>Multiple rounds of testing to verify purity and quality standards</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <h4>Delivery & Certification</h4>
+                <p>Refined metal delivered with complete assay certificates and documentation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+        <div class="section-header">
+            <h2>Why Choose Our Services</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Maximum Recovery Rates</h4>
+                <p>Advanced techniques ensure the highest possible yield from your raw materials</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Secure & Insured</h4>
+                <p>Full insurance coverage and secure facilities throughout the refining process</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-file-alt"></i>
+                <h4>Complete Transparency</h4>
+                <p>Detailed reports, real-time tracking, and third-party verification available</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-clock"></i>
+                <h4>Fast Turnaround</h4>
+                <p>Efficient processing with typical turnaround times of 7-14 days</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-balance-scale"></i>
+                <h4>BIS Certified</h4>
+                <p>Work with BIS-approved refineries and hallmarking centers</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-handshake"></i>
+                <h4>Fair Pricing</h4>
+                <p>Competitive rates based on current market prices and transparent fee structure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section style="background: var(--light-gray);">
+        <div class="section-header">
+            <h2>Our Refining Network Partners</h2>
+            <div class="divider"></div>
+            <p style="margin-top: 15px; color: #666;">Certified refinery partners across India</p>
+        </div>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <i class="fas fa-flask"></i>
+                <h4>A1 Refinery</h4>
+                <p>Surat, Gujarat</p>
+            </div>
+
+            <div class="partner-card">
+                <i class="fas fa-burn"></i>
+                <h4>Ganesh Refining</h4>
+                <p>Udhna, Surat</p>
+            </div>
+
+            <div class="partner-card">
+                <i class="fas fa-industry"></i>
+                <h4>Shivangi Metal</h4>
+                <p>Mathura, UP</p>
+            </div>
+
+            <div class="partner-card">
+                <i class="fas fa-hammer"></i>
+                <h4>Bluemoon Minerals</h4>
+                <p>Surat, Gujarat</p>
+            </div>
+
+            <div class="partner-card">
+                <i class="fas fa-layer-group"></i>
+                <h4>Empire Lead</h4>
+                <p>Vapi, Gujarat</p>
+            </div>
+
+            <div class="partner-card">
+                <i class="fas fa-users"></i>
+                <h4>Marutinandan Group</h4>
+                <p>Surat, Gujarat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Ready to Refine Your Materials?</h2>
+        <p>Get the best returns on your precious metal scrap with our expert refining services</p>
+        <a href="#contact" class="btn-gold">Request a Quote</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">
+            <div class="hk-symbol" style="font-size: 20px;">HK</div>
+            <div class="brand-text" style="font-size: 16px;"><span>HK</span> Consultancy</div>
+        </div>
+        <p>Expert Metal Refining Coordination Across India</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="copyright">
+            &copy; 2025 & 26 HK Consultancy. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
